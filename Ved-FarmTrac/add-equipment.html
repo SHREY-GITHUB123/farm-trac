@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Add Equipment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="checkAdmin()">
+<header><div class="container"><nav><div class="nav-left"><div class="brand">Farm Rental</div></div><div class="nav-links"><a href="products.html">Products</a></div></nav></div></header>
+<main class="container">
+<div class="form-container">
+    <h2>Add Equipment</h2>
+    <form onsubmit="addEquipment(event)">
+        <label>Name</label>
+        <input type="text" id="eqName" placeholder="Name" required>
+        <label>Price per day (₹)</label>
+        <input type="number" id="eqPrice" placeholder="Price per day" required>
+        <label>Image (upload or URL)</label>
+        <input type="file" id="eqImageFile" accept="image/*">
+        <small class="muted">Or provide an image URL below</small>
+        <input type="text" id="eqImage" placeholder="Image URL (optional)">
+        <label>Description</label>
+        <textarea id="eqDesc" placeholder="Description"></textarea>
+        <input type="hidden" id="eqImageBase">
+        <button type="submit" id="eqSubmit">Add</button>
+    </form>
+</div>
+</main>
+
+<script src="js/script.js"></script>
+<script>
+// If editing, populate form
+document.addEventListener('DOMContentLoaded', ()=>{
+    const editId = localStorage.getItem('editEquipmentId');
+    if (!editId) return;
+    const equipments = JSON.parse(localStorage.getItem('equipments')||'[]');
+    const eq = equipments.find(e=>e.id==editId);
+    if (!eq) return;
+    document.getElementById('eqName').value = eq.name;
+    document.getElementById('eqPrice').value = eq.price;
+    document.getElementById('eqImage').value = eq.image;
+    document.getElementById('eqDesc').value = eq.desc;
+    document.getElementById('eqSubmit').innerText = 'Save Changes';
+});
+
+// handle file input to base64
+document.getElementById('eqImageFile').addEventListener('change', function(e){
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = function(ev){ document.getElementById('eqImageBase').value = ev.target.result; };
+    reader.readAsDataURL(f);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <div class="nav-left"><div class="brand">Farm Rental</div></div>
+            <div class="nav-links"><a href="index.html">Login</a></div>
+        </nav>
+    </div>
+</header>
+<main class="container">
+<div class="form-container">
+    <h2>Create Account</h2>
+    <form onsubmit="registerUser(event)">
+        <label>Full name</label>
+        <input type="text" id="name" placeholder="Full Name" required>
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Email" required>
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Password" required>
+        <!-- Role is fixed to user for registrations. Admin account is pre-created. -->
+        <button type="submit">Register</button>
+    </form>
+</div>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
